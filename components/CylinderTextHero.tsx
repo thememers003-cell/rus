@@ -472,7 +472,16 @@ export default function CylinderTextHero() {
               Software to orchestrate, automate, and build everywhere
             </h1>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              RISEUP SOLUTIONS operates as a unified technological solar system — delivering autonomous voice agents, enterprise ERPs, high-concurrency fleet telematics, and cloud printing.
+              RISEUP SOLUTIONS operates as a unified technological solar system — delivering autonomous voice agents, enterprise ERPs, high-concurrency fleet telematics, cloud printing, and our SaaS platform{' '}
+              <a
+                href="https://printbro.riseupsolutions.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FF8A65] hover:text-white font-semibold underline underline-offset-2 transition-colors"
+              >
+                Print Bro
+              </a>
+              .
             </p>
           </div>
 
@@ -515,6 +524,14 @@ export default function CylinderTextHero() {
               >
                 Cloud Print
               </button>
+              <a
+                href="https://printbro.riseupsolutions.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-left font-semibold text-[#FF8A65] hover:text-white transition-colors block py-1 px-2 rounded-lg bg-white/[0.03] sm:bg-transparent border border-white/5 sm:border-transparent"
+              >
+                Print Bro (SaaS)
+              </a>
               <button
                 onClick={() => scrollToChapter("chapter-operations")}
                 className="w-full text-left font-semibold text-gray-300 hover:text-[#FF8A65] transition-colors block py-1 px-2 rounded-lg bg-white/[0.03] sm:bg-transparent border border-white/5 sm:border-transparent"
