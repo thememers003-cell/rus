@@ -22,6 +22,7 @@ import { COMPANY_DATA } from "@/data/company";
 import { PRODUCTS_DATA } from "@/data/products";
 
 const productIcons: Record<string, React.ReactNode> = {
+  "printbro": <Printer className="w-5 h-5 text-[#FF8A65]" />,
   "ai-voice-agent": <Mic className="w-5 h-5 text-blue-400" />,
   "business-management-platform": <Boxes className="w-5 h-5 text-indigo-400" />,
   "education-erp": <GraduationCap className="w-5 h-5 text-sky-400" />,

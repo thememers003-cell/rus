@@ -86,7 +86,19 @@ export default function ProductDetailPage({ params }: Props) {
               </p>
 
               {/* Action Buttons */}
-              <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
+              <div className="pt-4 flex flex-col sm:flex-row flex-wrap items-center gap-4">
+                {product.externalUrl && (
+                  <a
+                    href={product.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#FF5722] to-[#FF8A65] hover:from-[#FF6D3B] hover:to-[#FFA07A] text-white font-bold text-sm shadow-xl shadow-[#FF5722]/30 transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>Visit {product.name} ({product.externalUrl.replace(/^https?:\/\//, "")})</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+
                 {product.slug === "cloud-printing-solutions" && (
                   <Link
                     href="/print"

@@ -51,6 +51,11 @@ const PRODUCT_VISUALS: Record<string, { image: string; icon: React.ReactNode; co
     icon: <Navigation className="w-5 h-5 text-white" />,
     color: "#FFA07A",
   },
+  "printbro": {
+    image: "/showcase/hero-portrait.jpg",
+    icon: <Printer className="w-5 h-5 text-white" />,
+    color: "#FF5722",
+  },
   "cloud-printing-solutions": {
     image: "/showcase/hero-portrait.jpg",
     icon: <Printer className="w-5 h-5 text-white" />,

@@ -26,7 +26,8 @@ export interface ProductItem {
   name: string;
   tagline: string;
   badge: string;
-  category: "AI & Automation" | "Core Operations" | "IoT & Telematics" | "Infrastructure" | "Custom Engineering";
+  category: "SaaS Products" | "AI & Automation" | "Core Operations" | "IoT & Telematics" | "Infrastructure" | "Custom Engineering";
+  externalUrl?: string;
   summary: string;
   description: string;
   accentColor: string;
@@ -49,6 +50,93 @@ export interface ProductItem {
 }
 
 export const PRODUCTS_DATA: ProductItem[] = [
+  {
+    id: "prod-printbro",
+    slug: "printbro",
+    name: "Print Bro",
+    tagline: "Zero-Queue SaaS Platform for Xerox & Digital Print Shops",
+    badge: "SaaS Product",
+    category: "SaaS Products",
+    externalUrl: "https://printbro.riseupsolutions.in",
+    summary:
+      "RiseUp Solutions' flagship SaaS product (printbro.riseupsolutions.in) for Xerox and print shops. Customers upload files online, preview live, pay via UPI, and print automatically to Windows printers with zero queue.",
+    description:
+      "Print Bro (printbro.riseupsolutions.in) is a multi-tenant cloud SaaS platform built by RiseUp Solutions to modernize India's Xerox and digital print shop ecosystem. Shops get an instant online ordering portal where customers upload PDF, DOCX, JPG, and PNG files with live WYSIWYG preview, automatic pricing calculation, online UPI checkout with transparent settlements, 6-digit release codes, and direct silent printing via our lightweight Windows Print Agent.",
+    accentColor: "from-sky-500 to-blue-600",
+    pricing: {
+      startingAt: "₹2",
+      unit: "/ page",
+      minPrice: "₹2",
+      maxPrice: "₹10",
+      range: "₹2 - ₹10 / page",
+      badge: "SaaS • ₹2 - ₹10",
+      billingNote: "Standard B&W A4 laser prints at ₹2/page and vibrant HD colour prints at ₹10/page, with flexible shop onboarding and transparent RiseUp Solutions payment settlements.",
+      features: [
+        "Multi-tenant SaaS portal (printbro.riseupsolutions.in)",
+        "PDF, DOCX, JPG & PNG upload with live A4 preview",
+        "UPI payments, 6-digit release codes & live tracking",
+        "Windows Print Agent & Super Admin shop settlements",
+      ],
+    },
+    metrics: [
+      { value: "₹2", label: "Standard B&W / Page" },
+      { value: "₹10", label: "Full Colour / Page" },
+      { value: "6-Digit", label: "Kiosk Release Code" },
+      { value: "SaaS", label: "Multi-Shop Cloud Platform" },
+    ],
+    keyFeatures: [
+      {
+        title: "Instant File Upload & Live WYSIWYG Preview",
+        description: "Customers upload up to 10 files (PDF, DOCX, JPG, PNG) that auto-merge into standard A4 with accurate live page preview before paying.",
+        iconName: "Printer",
+      },
+      {
+        title: "Online UPI Payments & Shop Settlements",
+        description: "All customer payments are processed securely by RiseUp Solutions with configurable platform commissions and transparent periodic settlements to shop owners.",
+        iconName: "CreditCard",
+      },
+      {
+        title: "Zero-Queue 6-Digit Tracking & Release",
+        description: "Customers track print job status live in real time and pick up documents using a unique 6-digit release code with no counter wait time.",
+        iconName: "CheckCircle2",
+      },
+      {
+        title: "Super Admin SaaS & Windows Print Agent",
+        description: "Onboard new Xerox shops, set per-shop pricing & commissions, inspect Print Agent keys, and dispatch directly to Windows printers.",
+        iconName: "Server",
+      },
+    ],
+    technicalSpecs: {
+      latency: "Real-time SSE job status & instant spool dispatch",
+      deployment: "Cloud SaaS (printbro.riseupsolutions.in) + Windows Print Agent",
+      integrations: ["UPI Payment Gateway", "Windows Spooler Agent", "PDF/DOCX Auto-Merge", "Super Admin Settlements API"],
+      compliance: ["TLS 1.3 Encrypted Uploads", "RiseUp Solutions Managed Settlements", "Automated Job Tracking"],
+      protocol: "HTTPS / Server-Sent Events (SSE) / Secure Agent Polling",
+    },
+    useCases: [
+      {
+        title: "Local Xerox & Digital Print Shops",
+        target: "Independent Print & Stationery Stores",
+        outcome: "Eliminated counter crowds and manual WhatsApp/email file collection with automated online orders.",
+      },
+      {
+        title: "College Campus & Library Copy Centers",
+        target: "High-Volume Student Print Counters",
+        outcome: "Students upload, pay via UPI, and collect using a 6-digit code between classes with zero waiting.",
+      },
+      {
+        title: "Multi-Branch Print Chains",
+        target: "Franchise Print Operators",
+        outcome: "Centralized Super Admin dashboard for pricing, commissions, hardware monitoring, and settlements.",
+      },
+    ],
+    architectureHighlights: [
+      "Hosted as an official RiseUp Solutions SaaS product at https://printbro.riseupsolutions.in",
+      "Multi-tenant shop slugs (/shop/[slug]) with independent pricing, print mode, and hardware keys",
+      "Real-time customer order tracking with digital receipts and 6-digit release verification",
+      "Built-in Windows Print Agent & browser auto-print fallback for resilient shop uptime",
+    ],
+  },
   {
     id: "prod-voice-ai",
     slug: "ai-voice-agent",

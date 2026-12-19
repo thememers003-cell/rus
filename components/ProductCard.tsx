@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { 
   ArrowRight, 
+  ExternalLink,
   Mic, 
   Boxes, 
   GraduationCap, 
@@ -17,6 +18,7 @@ import { ProductItem } from "@/data/products";
 import TiltCard from "./TiltCard";
 
 const iconsMap: Record<string, React.ReactNode> = {
+  "printbro": <Printer className="w-6 h-6 text-[#FF5722]" />,
   "ai-voice-agent": <Mic className="w-6 h-6 text-[#FF5722]" />,
   "business-management-platform": <Boxes className="w-6 h-6 text-[#FF7A50]" />,
   "education-erp": <GraduationCap className="w-6 h-6 text-[#FF8A65]" />,
@@ -56,9 +58,22 @@ export default function ProductCard({ product }: ProductCardProps) {
         </p>
 
         {/* Summary */}
-        <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-5 line-clamp-3">
+        <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4 line-clamp-3">
           {product.summary}
         </p>
+
+        {/* Live SaaS Domain Link */}
+        {product.externalUrl && (
+          <a
+            href={product.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-[11px] font-mono font-semibold text-sky-300 transition-colors"
+          >
+            <span>{product.externalUrl.replace(/^https?:\/\//, "")}</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
 
         {/* Pricing Block */}
         <div className="mb-5 p-3.5 rounded-2xl bg-gradient-to-r from-[#181922] via-[#14151C] to-[#101116] border border-white/10 group-hover:border-[#FF5722]/40 transition-colors flex items-center justify-between shadow-inner">

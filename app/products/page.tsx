@@ -24,6 +24,7 @@ export default function ProductsPage() {
 
   const categories = [
     "All",
+    "SaaS Products",
     "AI & Automation",
     "Core Operations",
     "IoT & Telematics",

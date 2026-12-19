@@ -6,6 +6,7 @@ import { CheckCircle2, Send, Sparkles, AlertCircle, ArrowRight } from "lucide-re
 import { COMPANY_DATA } from "@/data/company";
 
 const servicesList = [
+  "Print Bro (SaaS Print-Shop Platform)",
   "RiseVoice AI (Conversational Agent)",
   "RiseERP Omnichannel (Operations/POS)",
   "RiseEdu Suite (Education ERP)",

@@ -66,9 +66,16 @@ export default function ContactPage() {
                   GM
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white">GANGALA MANISH KUMAR</h3>
+                  <h3 className="text-lg font-black text-white">{COMPANY_DATA.advisor.name}</h3>
                   <p className="text-xs font-semibold text-[#FF8A65]">{COMPANY_DATA.advisor.title}</p>
-                  <p className="text-[11px] text-gray-400 mt-1">Direct architecture scoping, pricing & pilots</p>
+                  <a
+                    href={`mailto:${COMPANY_DATA.advisor.email}`}
+                    className="text-xs text-gray-300 hover:text-white transition-colors mt-1 inline-flex items-center gap-1.5"
+                  >
+                    <Mail className="w-3 h-3 text-[#FF8A65]" />
+                    <span>{COMPANY_DATA.advisor.email}</span>
+                  </a>
+                  <p className="text-[11px] text-gray-400 mt-0.5">Direct architecture scoping, pricing & pilots</p>
                 </div>
               </div>
 
@@ -94,10 +101,10 @@ export default function ContactPage() {
 
                   <a
                     href={`mailto:${COMPANY_DATA.advisor.email}`}
-                    className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all truncate"
+                    className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
                   >
-                    <Mail className="w-3.5 h-3.5 text-[#FF8A65]" />
-                    <span className="truncate">Email Advisor</span>
+                    <Mail className="w-3.5 h-3.5 text-[#FF8A65] flex-shrink-0" />
+                    <span className="truncate">{COMPANY_DATA.advisor.email}</span>
                   </a>
                 </div>
               </div>
@@ -107,6 +114,10 @@ export default function ContactPage() {
                 <span className="text-gray-400 font-mono uppercase text-[10px] block font-semibold">
                   Platform Pricing Reference:
                 </span>
+                <div className="flex justify-between text-gray-300">
+                  <span>Print Bro (SaaS):</span>
+                  <span className="font-mono text-white font-semibold">₹2 - ₹10 / page</span>
+                </div>
                 <div className="flex justify-between text-gray-300">
                   <span>Voice AI Agent:</span>
                   <span className="font-mono text-white font-semibold">₹6 - ₹15 / minute</span>
