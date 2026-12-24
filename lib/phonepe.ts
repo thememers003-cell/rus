@@ -69,10 +69,10 @@ export async function initiatePhonePePayment(params: {
         },
       }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     const checkoutUrl = data?.redirectUrl;
     if (!res.ok || !checkoutUrl) {
-      throw new Error(data?.message || "PhonePe v2 pay initiation failed");
+      throw new Error(`PhonePe v2 pay failed (${res.status}): ${data?.code || ""} ${data?.message || JSON.stringify(data)}`);
     }
     return checkoutUrl as string;
   }
@@ -111,10 +111,10 @@ export async function initiatePhonePePayment(params: {
       },
       body: JSON.stringify({ request: base64Payload }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     const checkoutUrl = data?.data?.instrumentResponse?.redirectInfo?.url;
     if (!res.ok || !data?.success || !checkoutUrl) {
-      throw new Error(data?.message || "PhonePe v1 pay initiation failed");
+      throw new Error(`PhonePe v1 pay failed (${res.status}): ${data?.code || ""} ${data?.message || JSON.stringify(data)}`);
     }
     return checkoutUrl as string;
   }
