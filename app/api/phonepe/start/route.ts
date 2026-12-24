@@ -18,7 +18,6 @@ export async function GET(req: NextRequest) {
     const redirectParams = new URLSearchParams({
       orderId,
       txnId,
-      returnUrl,
     });
     const redirectUrl = `${siteOrigin}/api/phonepe/return?${redirectParams.toString()}`;
     const callbackUrl = `${siteOrigin}/api/phonepe/callback?orderId=${encodeURIComponent(orderId)}&txnId=${encodeURIComponent(txnId)}`;
@@ -49,13 +48,21 @@ export async function GET(req: NextRequest) {
 </body>
 </html>`;
 
-    return new NextResponse(html, {
+    const res = new NextResponse(html, {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "no-store",
       },
     });
+    res.cookies.set("pp_return_url", returnUrl, {
+      path: "/",
+      maxAge: 1800,
+      sameSite: "lax",
+      secure: true,
+      httpOnly: true,
+    });
+    return res;
   } catch (err) {
     const message = err instanceof Error ? err.message : "Payment initiation failed";
     const back = new URL(returnUrl);

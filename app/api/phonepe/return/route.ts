@@ -5,11 +5,19 @@ async function handleReturn(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const orderId = String(sp.get("orderId") || "").trim();
   const txnId = String(sp.get("txnId") || orderId).trim();
-  const returnUrl = String(sp.get("returnUrl") || "https://printbro.riseupsolutions.in").trim();
+  const cookieReturnUrl = req.cookies.get("pp_return_url")?.value || "";
+  const returnUrl = String(sp.get("returnUrl") || cookieReturnUrl || "https://printbro.riseupsolutions.in").trim();
 
-  const dest = new URL(returnUrl);
+  let dest: URL;
+  try {
+    dest = new URL(returnUrl);
+  } catch {
+    dest = new URL("https://printbro.riseupsolutions.in");
+  }
+
   if (!orderId || !txnId) {
     dest.searchParams.set("phonepe", "failed");
+    dest.searchParams.set("message", "Missing order reference");
     return NextResponse.redirect(dest.toString());
   }
 
@@ -18,14 +26,20 @@ async function handleReturn(req: NextRequest) {
     if (status.paid) {
       await notifyPrintBroPaid(orderId, status.transactionId);
       dest.searchParams.set("phonepe", "success");
+      dest.searchParams.set("orderId", orderId);
+      dest.searchParams.set("txnId", status.transactionId);
     } else {
       dest.searchParams.set("phonepe", "failed");
+      dest.searchParams.set("message", `Payment ${status.state || "pending/failed"}`);
     }
-  } catch {
+  } catch (err) {
     dest.searchParams.set("phonepe", "failed");
+    dest.searchParams.set("message", err instanceof Error ? err.message : "Verification failed");
   }
 
-  return NextResponse.redirect(dest.toString());
+  const res = NextResponse.redirect(dest.toString());
+  res.cookies.delete("pp_return_url");
+  return res;
 }
 
 export async function GET(req: NextRequest) {
