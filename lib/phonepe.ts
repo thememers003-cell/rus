@@ -33,9 +33,9 @@ async function getV2AccessToken() {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: body.toString(),
   });
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.access_token) {
-    throw new Error(data?.message || "PhonePe v2 OAuth token failed");
+    throw new Error(`PhonePe v2 OAuth failed (${res.status}): ${JSON.stringify(data)}`);
   }
   return data.access_token as string;
 }
