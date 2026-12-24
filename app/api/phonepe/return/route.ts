@@ -5,8 +5,19 @@ async function handleReturn(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const orderId = String(sp.get("orderId") || "").trim();
   const txnId = String(sp.get("txnId") || orderId).trim();
+  const rToken = String(sp.get("r") || "").trim();
+  let decodedReturnUrl = "";
+  if (rToken) {
+    try {
+      decodedReturnUrl = Buffer.from(rToken, "base64url").toString("utf8");
+    } catch {
+      decodedReturnUrl = "";
+    }
+  }
   const cookieReturnUrl = req.cookies.get("pp_return_url")?.value || "";
-  const returnUrl = String(sp.get("returnUrl") || cookieReturnUrl || "https://printbro.riseupsolutions.in").trim();
+  const returnUrl = String(
+    decodedReturnUrl || sp.get("returnUrl") || cookieReturnUrl || "https://printbro.riseupsolutions.in"
+  ).trim();
 
   let dest: URL;
   try {

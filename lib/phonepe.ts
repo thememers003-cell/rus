@@ -7,7 +7,14 @@ export function getPrintBroApiUrl() {
 }
 
 export function getSiteOrigin(reqOrigin?: string) {
-  return (process.env.NEXT_PUBLIC_SITE_URL || reqOrigin || "https://riseupsolutions.in").replace(/\/$/, "");
+  const raw = (reqOrigin || process.env.NEXT_PUBLIC_SITE_URL || "https://www.riseupsolutions.in")
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/\/$/, "");
+  if (!/^https?:\/\//i.test(raw)) {
+    return `https://${raw}`;
+  }
+  return raw;
 }
 
 export function hasV2Creds() {

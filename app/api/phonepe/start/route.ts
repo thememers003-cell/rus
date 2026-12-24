@@ -15,9 +15,11 @@ export async function GET(req: NextRequest) {
   try {
     const siteOrigin = getSiteOrigin(req.nextUrl.origin);
     const txnId = `${orderId}_${Date.now().toString(36)}`;
+    const rToken = Buffer.from(returnUrl, "utf8").toString("base64url");
     const redirectParams = new URLSearchParams({
       orderId,
       txnId,
+      r: rToken,
     });
     const redirectUrl = `${siteOrigin}/api/phonepe/return?${redirectParams.toString()}`;
     const callbackUrl = `${siteOrigin}/api/phonepe/callback?orderId=${encodeURIComponent(orderId)}&txnId=${encodeURIComponent(txnId)}`;
