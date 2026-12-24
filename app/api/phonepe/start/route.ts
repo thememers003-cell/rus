@@ -39,11 +39,11 @@ export async function GET(req: NextRequest) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="origin" />
-  <title>Redirecting to PhonePe...</title>
+  <title>Redirecting to UPI Payment...</title>
 </head>
 <body style="font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f8fafc;color:#0f172a;">
   <div style="text-align:center;padding:24px;">
-    <p style="font-size:16px;font-weight:600;margin:0 0 12px;">Redirecting to PhonePe Secure Checkout...</p>
+    <p style="font-size:16px;font-weight:600;margin:0 0 12px;">Redirecting to Secure UPI Payment...</p>
     <a href="${safeHref}" style="color:#5f259f;font-size:14px;">Click here if not redirected</a>
   </div>
   <script>window.location.replace(${JSON.stringify(checkoutUrl)});</script>
